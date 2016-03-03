@@ -9,6 +9,7 @@ Payara provides services for monitoring the health of the server by collecting i
         <property name="threshold-good" value="0"></property>
     </machine-memory-usage-checker>
     <heap-memory-usage-checker unit="SECONDS" name="HEAP" time="5" enabled="true"></heap-memory-usage-checker>
+    <hogging-threads-checker unit="SECONDS" name="HT" time="10" enabled="true"></hogging-threads-checker>
 </health-check-service-configuration>
 ```
 The main configuration tag is the `<health-check-service-configuration>` and it can be placed under `<config name="server-config">` tag. It has only one attribute named `enabled`, which can be set to either `true|false` and this enables or disables the whole health check monitoring.
