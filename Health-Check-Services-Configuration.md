@@ -1,4 +1,4 @@
-Payara provides services for monitoring the health of the server by collecting information on CPU Usage, Machine Memory and Heap Memory Usage and Garbage Collector Execution Times. The Health Check Services can be configured through the domain.xml as given follows:
+Payara provides services for monitoring the health of the server by collecting information on CPU Usage, Machine Memory and Heap Memory usage, Connection Pool usage and Garbage Collector Execution Times. The Health Check Services can be configured through the domain.xml as given follows:
 ```xml
 <health-check-service-configuration enabled="true">
     <cpu-usage-checker unit="SECONDS" name="CPU" time="5" enabled="true"></cpu-usage-checker>
@@ -10,6 +10,7 @@ Payara provides services for monitoring the health of the server by collecting i
     </machine-memory-usage-checker>
     <heap-memory-usage-checker unit="SECONDS" name="HEAP" time="5" enabled="true"></heap-memory-usage-checker>
     <hogging-threads-checker unit="SECONDS" name="HT" time="10" enabled="true"></hogging-threads-checker>
+    <connection-pool-checker unit="SECONDS" name="CP" time="30" enabled="true"></connection-pool-checker>
 </health-check-service-configuration>
 ```
 The main configuration tag is the `<health-check-service-configuration>` and it can be placed under `<config name="server-config">` tag. It has only one attribute named `enabled`, which can be set to either `true|false` and this enables or disables the whole health check monitoring.
@@ -22,6 +23,7 @@ The main configuration tag is the `<health-check-service-configuration>` and it 
 * `<machine-memory-usage-checker>`: Calculates the machine memory usage and prints out the percentage along with the total and used physical memory size.
 * `<heap-memory-usage-checker>`: Calculates the heap memory usage and prints out the percentage along with initial and committed heap sizes.
 * `<hogging-threads-checker>`: Identifies the threads that stuck on CPU-wise.
+* `<connection-pool-checker>`: Calculates the connection pool usage and prints out the percentage of usage.
 
 They can all have the base attributes from the list given as follows.
 * __enabled__:Enables/Disables the specified checker
@@ -35,6 +37,7 @@ There are threshold configurations for some of the checkers and checker tags tha
 * `<cpu-usage-checker>`
 * `<machine-memory-usage-checker>`
 * `<heap-memory-usage-checker>`
+* `<connection-pool-checker>`
 
 The threshold configurations can be specified in 3 different levels: _critical_, _warning_ and _good_. By default their values are __80__, __50__ and __0__ respectively. A sample configuration for the cpu-usage-checker is given as follows:
 ```xml
