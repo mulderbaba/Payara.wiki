@@ -1,6 +1,7 @@
 Payara provides services for monitoring the health of the server by collecting information on CPU Usage, Machine Memory and Heap Memory usage, Connection Pool usage and Garbage Collector Execution Times. The Health Check Services can be configured through the domain.xml as given follows:
 ```xml
 <health-check-service-configuration enabled="true">
+    <log-notifier enabled="true"></log-notifier>
     <cpu-usage-checker unit="SECONDS" name="CPU" time="5" enabled="true"></cpu-usage-checker>
     <garbage-collector-checker unit="SECONDS" name="GC" time="5" enabled="true"></garbage-collector-checker>
     <machine-memory-usage-checker enabled="true" unit="SECONDS" name="MMEM" time="5">
@@ -13,6 +14,8 @@ Payara provides services for monitoring the health of the server by collecting i
     <connection-pool-checker unit="SECONDS" name="CP" time="30" enabled="true"></connection-pool-checker>
 </health-check-service-configuration>
 ```
+> The health check services integrates with the notification services so in order get log messages printed `<log-notifier>` should be defined and set `enabled` as `true`.
+
 The main configuration tag is the `<health-check-service-configuration>` and it can be placed under `<config name="server-config">` tag. It has only one attribute named `enabled`, which can be set to either `true|false` and this enables or disables the whole health check monitoring.
 
 ## The List of Available Checkers
