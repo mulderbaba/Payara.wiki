@@ -15,7 +15,7 @@ RequestEvent{
 	alarmType=TRACE_START, 
 	id=4562399a-d46b-4251-b502-d443c8e3b233, 
 	conversationId=null, 
-        server='payaradomain', 
+	server='payaradomain', 
 	domain='server', 
 	timestamp=1460724160958, 
 	elapsedTime=null
