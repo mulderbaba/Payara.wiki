@@ -8,7 +8,7 @@ Request Tracing Services provides tracing each Servlet request event and informs
 
 The main configuration tag is the `<request-tracing-service-configuration>` and it can be placed under `<config name="server-config">` tag. It has the `enabled` attribute, which can be set to either `true|false` and this enables or disables the whole request tracing mechanism. The `threshold-value` and `threshold-unit` defines the threshold value in amount and type of time. So threshold value can be defined as _30_ and _SECONDS_ or _2_ and _MINUTES_.
 
-Currently request tracing can be trigged via servlet call and calls to EJB methods will also be intercepted and logged. A pretty-printed version of a sample log is given below. Each request tracing starts with a servlet call and a parent request event with the alarmType = TRACE_START get created and added to the event log. This event gets assigned as a parent event and for every trace event that get captured until the tracing of the servlet call will have their conversation id set as the id of that parent event.
+Currently request tracing can be trigged via servlet call and calls to EJB methods will also be intercepted and logged. A pretty-printed version of a sample log is given below. [CargoTracker-J12015](https://github.com/smillidge/CargoTracker-J12015) is used for request trace testing purposes. Each request tracing starts with a servlet call and a parent request event with the alarmType = TRACE_START get created and added to the event log. This event gets assigned as a parent event and for every trace event that get captured until the tracing of the servlet call will have their conversation id set as the id of that parent event.
 ```
 Request execution exceeded the given threshold - 
 RequestEvent{
