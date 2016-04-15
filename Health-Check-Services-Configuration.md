@@ -14,7 +14,7 @@ Payara provides services for monitoring the health of the server by collecting i
     <connection-pool-checker unit="SECONDS" name="CP" time="30" enabled="true"></connection-pool-checker>
 </health-check-service-configuration>
 ```
-> The health check services integrates with the notification services so in order get log messages printed `<log-notifier>` should be defined and set `enabled` as `true`.
+> The health check services integrates with the notification services so in order get log messages printed so `<log-notifier>` should be defined and set `enabled` as `true`.
 
 The main configuration tag is the `<health-check-service-configuration>` and it can be placed under `<config name="server-config">` tag. It has only one attribute named `enabled`, which can be set to either `true|false` and this enables or disables the whole health check monitoring.
 
